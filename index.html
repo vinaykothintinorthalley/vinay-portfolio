@@ -545,7 +545,38 @@
             </div>
           </div>
           <div class="col-lg-7">
-            <iframe src="https://www.google.com/maps/embed?pb=!4v1747315060796!6m8!1m7!1sIXnOPNP0nuH-2PCmIm8GZg!2m2!1d17.37460914695605!2d78.42548034029657!3f236.68784275257798!4f14.265882380701456!5f0.7820865974627469" frameborder="0" style="border:0; width: 100%; height: 340px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <form action="/" method="post" role="form" class="php-email-form" data-netlify="true" name="contact" netlify-honeypot="bot-field">
+              <input type="hidden" name="form-name" value="contact">
+              <div class="row gy-4">
+
+                <p style="display:none">
+                  <label>Don't fill this: <input name="bot-field" /></label>
+                </p>
+
+                <div class="col-md-6">
+                  <label for="name-field" class="pb-2">Your Name</label>
+                  <input type="text" name="name" id="name-field" class="form-control" required="">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email-field" class="pb-2">Your Email</label>
+                  <input type="email" class="form-control" name="email" id="email-field" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <label for="message-field" class="pb-2">Message</label>
+                  <textarea class="form-control" name="message" rows="10" id="message-field" required=""></textarea>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                  <button type="submit">Send Message</button>
+                </div>
+
+              </div>
+            </form>
           </div><!-- End Contact Form -->
 
         </div>

@@ -226,4 +226,47 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
+  /**
+   * Handle Netlify Form Submission
+   */
+  document.querySelectorAll('.php-email-form').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      // If it's a Netlify form, we handle it with AJAX
+      if (form.hasAttribute('data-netlify') || form.hasAttribute('netlify')) {
+        e.preventDefault();
+        
+        const loading = form.querySelector('.loading');
+        const error = form.querySelector('.error-message');
+        const sent = form.querySelector('.sent-message');
+        
+        loading.style.display = 'block';
+        error.style.display = 'none';
+        sent.style.display = 'none';
+        
+        const formData = new FormData(form);
+        
+        try {
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString(),
+          });
+          
+          loading.style.display = 'none';
+          
+          if (response.ok) {
+            sent.style.display = 'block';
+            form.reset();
+          } else {
+            throw new Error('Form submission failed');
+          }
+        } catch (err) {
+          loading.style.display = 'none';
+          error.textContent = 'Oops! There was a problem submitting your form.';
+          error.style.display = 'block';
+        }
+      }
+    });
+  });
+
 })();
